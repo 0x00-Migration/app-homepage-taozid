@@ -28,6 +28,8 @@
 | 5 | `src/pages/api/widgets/resources.js` | 重写：`systeminformation`（子进程轮询 ps/df/lsof）改为 `os.cpus()` 差值、`/proc/meminfo`、缓存 5s 的 `fs.statfsSync()`、`/proc/net/dev`、`os.uptime()` | 沙箱内没有那些子进程可调；Node/Bun 内建接口在沙箱内可用 |
 | 6 | `src/widgets/calendar/component.jsx` | 日历小组件集成（ical/radarr/sonarr/lidarr/readarr）动态导入改静态映射 | 动态模板导入在 standalone 服务端打包下不可靠 |
 | 7 | `package.json` | 移除可选依赖 `osx-temperature-sensor`（V8 NAN 原生插件） | Dopame OS 后端跑在 Bun 上，不能加载 V8 NAN 插件；温度传感器在 Dopame 沙箱内也无意义 |
+| 8 | `package.json` | 移除 `preinstall: npx only-allow pnpm` | 原项目强制 pnpm 安装；Dopame 工具链与 CI 用 bun 安装（仓库锁文件为 bun.lock），不解除会直接装不上 |
+| 9 | `patches/cpu-features/` + `package.json` overrides | 用纯 JS 空实现覆盖 `cpu-features`（dockerode > docker-modem > ssh2 的可选 V8 NAN 插件） | `acdev check --platform linux` 拒绝加载不了的原生插件；ssh2 把「拿不到 CPU 特性」当作无此功能，空实现不影响行为 |
 
 `pnpm-workspace.yaml`（上游自带）已将 `cpu-features`、`ssh2` 等原生构建脚本关闭，无需额外处理。
 

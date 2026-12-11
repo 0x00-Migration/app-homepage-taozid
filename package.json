@@ -3,7 +3,6 @@
   "version": "2.9.1",
   "private": true,
   "scripts": {
-    "preinstall": "npx only-allow pnpm",
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
@@ -67,5 +66,17 @@
     "vitest": "^5.1.2",
     "@acde/api": "file:./.acde-sdk"
   },
-  "packageManager": "pnpm@9.15.9"
+  "packageManager": "pnpm@9.15.9",
+  "workspaces": [
+    "."
+  ],
+  "trustedDependencies": [
+    "@tailwindcss/oxide",
+    "osx-temperature-sensor",
+    "protobufjs",
+    "sharp"
+  ],
+  "overrides": {
+    "cpu-features": "file:patches/cpu-features"
+  }
 }

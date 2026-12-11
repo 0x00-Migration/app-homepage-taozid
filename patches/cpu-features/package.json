@@ -1,0 +1,6 @@
+{
+  "name": "cpu-features",
+  "version": "0.0.9-noop.1",
+  "description": "Pure-JS noop replacement for the V8 NAN cpu-features addon (Bun cannot load it); ssh2 treats missing features as absent.",
+  "main": "index.js"
+}
